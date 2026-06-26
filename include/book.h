@@ -110,7 +110,7 @@ public:
                 Order* resting = level.head;
                 while (resting != nullptr && incoming->quantity > 0) {
                     u32 trade_quantity = std::min(incoming->quantity,resting->quantity);
-                    std::cout << "TRADE EXECUTED: " << trade_quantity << " shares at $" << resting->price << " (Orders: " << incoming->id << " & " << resting->id << ")\n";
+                    //std::cout << "TRADE EXECUTED: " << trade_quantity << " shares at $" << resting->price << " (Orders: " << incoming->id << " & " << resting->id << ")\n";
                     incoming->quantity -= trade_quantity;
                     resting->quantity -= trade_quantity;
                     Order* next_order = resting->next;
@@ -126,7 +126,7 @@ public:
             }
             if (incoming->quantity > 0) { // all the prices checked, and no more trade can happen, store it in sell book 
                 bids[incoming->price].append_order(incoming);
-                std::cout << "Resting BUY order " << incoming->id << " for " << incoming->quantity << " shares at $" << incoming->price << "\n";
+                //std::cout << "Resting BUY order " << incoming->id << " for " << incoming->quantity << " shares at $" << incoming->price << "\n";
             }
         }
         else {
@@ -136,7 +136,7 @@ public:
                 Order* resting = level.head;
                 while (resting != nullptr && incoming->quantity > 0) {
                     u32 trade_quantity = std::min(incoming->quantity,resting->quantity);
-                    std::cout << "TRADE EXECUTED: " << trade_quantity << " shares at $" << resting->price << " (Orders: " << resting->id << " & " << incoming->id << ")\n";
+                    //std::cout << "TRADE EXECUTED: " << trade_quantity << " shares at $" << resting->price << " (Orders: " << resting->id << " & " << incoming->id << ")\n";
                     incoming->quantity -= trade_quantity;
                     resting->quantity -= trade_quantity;
                     Order* next_order = resting->next;
@@ -152,20 +152,10 @@ public:
             }
             if (incoming->quantity > 0) {
                 asks[incoming->price].append_order(incoming);
-                std::cout << "Resting SELL order " << incoming->id << " for "<< incoming->quantity << " shares at $" << incoming->price << "\n";
+                //std::cout << "Resting SELL order " << incoming->id << " for "<< incoming->quantity << " shares at $" << incoming->price << "\n";
             }
         }
     }
 
-    // void add_order(Order* order) {
-    //     if (order->side == Side::Buy) {
-    //         bids[order->price].append_order(order);
-    //         std::cout << "Buy order id : " << order->id << " added at price: " << order->price << "\n";
-    //     }
-    //     else {
-    //         asks[order->price].append_order(order);
-    //         std::cout << "Sell order id : " << order->id << " added at price: " << order->price << "\n";
-    //     }
-    // }
 };
 
